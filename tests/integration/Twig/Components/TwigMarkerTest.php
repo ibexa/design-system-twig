@@ -43,6 +43,10 @@ final class TwigMarkerTest extends KernelTestCase
             '<twig:ibexa:dropdown_multi:input name="multi" :items="' . $dropdownItems . '" />',
             '.ids-dropdown--multi',
         ];
+        yield 'chip dropdown' => [
+            '<twig:ibexa:chip_dropdown name="chip" :items="' . $dropdownItems . '" />',
+            '.ids-dropdown--chip',
+        ];
         yield 'filter dropdown' => [
             '<twig:ibexa:filter_dropdown name="filter" label="Filter" :items="' . $dropdownItems . '" />',
             '.ids-dropdown--filter',
