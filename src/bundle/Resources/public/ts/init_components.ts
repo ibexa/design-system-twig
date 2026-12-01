@@ -21,6 +21,8 @@ interface InitMatchingOptions extends InitComponentsOptions {
 
 const COMPONENTS_ADDED_EVENT = 'ids:components:added';
 
+const checkHasIbexaInstance = (node: HTMLElement): boolean => 'ibexaInstance' in node && !!node.ibexaInstance;
+
 const initMatching = <ContainerType extends HTMLElement>(
     root: ParentNode,
     selector: string,
@@ -29,10 +31,10 @@ const initMatching = <ContainerType extends HTMLElement>(
 ): void => {
     const checkIsInitialized = (container: HTMLElement): boolean => {
         const instanceNodes = instanceNodeSelector
-            ? Array.from(container.querySelectorAll<HTMLElement>(instanceNodeSelector))
+            ? [container, ...Array.from(container.querySelectorAll<HTMLElement>(instanceNodeSelector))]
             : [container];
 
-        return instanceNodes.some((instanceNode) => hasInstance(instanceNode));
+        return instanceNodes.some((instanceNode) => hasInstance(instanceNode) || checkHasIbexaInstance(instanceNode));
     };
 
     const fullSelector = `${selector}:not([data-ids-custom-init])`;
@@ -67,7 +69,10 @@ const initComponents = (root: ParentNode, options: InitComponentsOptions = {}): 
     initMatching<HTMLDivElement>(root, '.ids-radio-buttons-list-field', (container) => new RadioButtonsListField(container), options);
     initMatching<HTMLDivElement>(root, '.ids-overflow-list', (container) => new OverflowList(container), options);
     initMatching<HTMLDivElement>(root, '.ids-tabs', (container) => new Tabs(container), options);
-    initMatching<HTMLDivElement>(root, '.ids-toggle-field', (container) => new ToggleButtonField(container), options);
+    initMatching<HTMLDivElement>(root, '.ids-toggle-field', (container) => new ToggleButtonField(container), {
+        ...options,
+        instanceNodeSelector: '.ids-toggle, .ids-toggle__source input',
+    });
     initMatching<HTMLDivElement>(root, '.ids-toggle', (container) => new ToggleButtonInput(container), {
         ...options,
         instanceNodeSelector: '.ids-toggle__source input',
