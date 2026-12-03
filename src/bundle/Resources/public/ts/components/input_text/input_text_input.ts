@@ -126,6 +126,7 @@ export class InputTextInput extends Base {
         this.initInputListeners();
         this.initClearBtn();
         this.initPasswordToggler();
+        this.updateClearBtnVisibility();
         this._updateInputPadding();
         this._actionsResizeObserver.observe(this._actionsElement);
     }
