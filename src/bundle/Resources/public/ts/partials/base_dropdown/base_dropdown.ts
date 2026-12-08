@@ -42,6 +42,7 @@ const MAX_VISIBLE_ITEMS_DEFAULT = 10;
 const NEXT_ITEM_OFFSET = 1;
 const PREVIOUS_ITEM_OFFSET = -1;
 const POPPER_OFFSET = 4;
+const ITEMS_CONTAINER_EDGE_MARGIN = 4;
 const VIEWPORT_MARGIN = 16;
 
 export abstract class BaseDropdown extends Base {
@@ -377,7 +378,7 @@ export abstract class BaseDropdown extends Base {
 
     private calculateItemsNodeHeight(): number {
         const naturalItemsContainerHeight = this.getNaturalItemsContainerHeight();
-        const availableSpace = getBottomAndTopAvailableSpace(this._widgetNode);
+        const availableSpace = getBottomAndTopAvailableSpace(this._widgetNode, POPPER_OFFSET + ITEMS_CONTAINER_EDGE_MARGIN);
         const availableHeight = getBetterFittingPlacementHeight(naturalItemsContainerHeight, availableSpace);
         const nextHeight = getItemsHeight(availableHeight, {
             itemsContainer: this._itemsContainerNode,
