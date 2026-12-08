@@ -1,10 +1,16 @@
-export const getBottomAndTopAvailableSpace = (referenceElement: HTMLElement): { bottom: number; top: number } => {
+const getViewportInsetTop = (element: HTMLElement): number => {
+    const insetTop = parseFloat(window.getComputedStyle(element).getPropertyValue('--ids-dropdown-viewport-inset-top'));
+
+    return Number.isNaN(insetTop) ? 0 : insetTop;
+};
+
+export const getBottomAndTopAvailableSpace = (referenceElement: HTMLElement, offset: number): { bottom: number; top: number } => {
     const { innerHeight: windowHeight } = window;
     const { top: referenceTop, bottom: referenceBottom } = referenceElement.getBoundingClientRect();
 
     return {
-        bottom: windowHeight - referenceBottom,
-        top: referenceTop,
+        bottom: windowHeight - referenceBottom - offset,
+        top: referenceTop - getViewportInsetTop(referenceElement) - offset,
     };
 };
 
