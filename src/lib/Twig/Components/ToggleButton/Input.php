@@ -19,8 +19,6 @@ use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
 #[AsTwigComponent('ibexa:toggle_button:input')]
 final class Input extends AbstractChoiceInput
 {
-    private const string TRANSLATION_DOMAIN = 'ibexa_design_system_twig';
-
     public string $offLabel = '';
 
     public string $onLabel = '';
@@ -39,7 +37,7 @@ final class Input extends AbstractChoiceInput
                     /** @Desc("Off") */
                     'ids.toggle.label.off',
                     [],
-                    self::TRANSLATION_DOMAIN
+                    'ibexa_design_system_twig'
                 )
             );
         $resolver
@@ -50,7 +48,7 @@ final class Input extends AbstractChoiceInput
                     /** @Desc("On") */
                     'ids.toggle.label.on',
                     [],
-                    self::TRANSLATION_DOMAIN
+                    'ibexa_design_system_twig'
                 )
             );
         $resolver
