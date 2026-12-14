@@ -41,6 +41,16 @@
         <target state="new">Select an item</target>
         <note>key: ids.dropdown.placeholder</note>
       </trans-unit>
+      <trans-unit id="194019f3cffa9bb9076e1864dd666ab04e407b3f" resname="ids.toggle.label.off">
+        <source>Off</source>
+        <target state="new">Off</target>
+        <note>key: ids.toggle.label.off</note>
+      </trans-unit>
+      <trans-unit id="9ae5ac3ccb8c00c223a93513cbf946861d76713f" resname="ids.toggle.label.on">
+        <source>On</source>
+        <target state="new">On</target>
+        <note>key: ids.toggle.label.on</note>
+      </trans-unit>
     </body>
   </file>
 </xliff>
