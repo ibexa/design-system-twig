@@ -12,13 +12,10 @@ export class Expander extends Base {
     constructor(container: HTMLElement) {
         super(container);
 
-        this._labelContainer = this._container.querySelector<HTMLElement>('.ids-expander__label');
+        this._labelContainer = this._container.querySelector<HTMLElement>('.ids-btn__label');
         this._hasLabel = this._container.classList.contains('ids-expander--has-label');
-
-        if (this._hasLabel) {
-            this._collapseLabel = this._container.dataset.collapseLabel;
-            this._expandLabel = this._container.dataset.expandLabel;
-        }
+        this._collapseLabel = this._container.dataset.collapseLabel;
+        this._expandLabel = this._container.dataset.expandLabel;
     }
 
     set expandHandler(value: ExpandHandlerType) {
@@ -30,10 +27,19 @@ export class Expander extends Base {
     }
 
     toggleIsExpanded(isExpanded: boolean) {
-        this._container.classList.toggle('ids-expander--is-expanded', isExpanded);
+        const label = isExpanded ? this._collapseLabel : this._expandLabel;
 
-        if (this._hasLabel && this._collapseLabel && this._expandLabel && this._labelContainer) {
-            this._labelContainer.innerHTML = isExpanded ? this._collapseLabel : this._expandLabel;
+        this._container.classList.toggle('ids-expander--is-expanded', isExpanded);
+        this._container.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+
+        if (label) {
+            this._container.setAttribute('aria-label', label);
+        } else {
+            this._container.removeAttribute('aria-label');
+        }
+
+        if (this._hasLabel && label && this._labelContainer) {
+            this._labelContainer.textContent = label;
         }
     }
 

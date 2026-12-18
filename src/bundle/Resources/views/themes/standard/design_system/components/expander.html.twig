@@ -1,5 +1,6 @@
 {% set expander_label = is_expanded ? collapse_label : expand_label %}
 {% set rendered_label = has_label ? expander_label : '' %}
+{% set label_attributes = expander_label is not empty ? { 'aria-label': expander_label } : {} %}
 
 {% set button_classes =
     html_classes(
@@ -15,6 +16,7 @@
 
 <twig:ibexa:button
     {{ ...attributes.without('class').all }}
+    {{ ...label_attributes }}
     type="tertiary-alt"
     size="small"
     icon="{{ has_icon ? icon_name : '' }}"
