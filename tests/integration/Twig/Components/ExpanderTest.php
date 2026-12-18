@@ -66,6 +66,7 @@ final class ExpanderTest extends KernelTestCase
 
         self::assertSame('true', $button->attr('aria-expanded'), 'aria-expanded should be "true" in expanded state');
         self::assertSame('Hide', trim($button->filter('.ids-btn__label')->text('')), 'Label should match collapse_label');
+        self::assertSame('Hide', $button->attr('aria-label'), 'aria-label should match collapse_label in expanded state');
 
         $use = $button->filter('svg use')->first();
         self::assertSame(1, $use->count(), 'Icon <use> element should be present');
@@ -95,6 +96,40 @@ final class ExpanderTest extends KernelTestCase
         self::assertStringNotContainsString('ids-expander--is-expanded', $classAttr, 'is-expanded class should not be present');
         self::assertSame('false', $button->attr('aria-expanded'), 'aria-expanded should be "false" in collapsed state');
         self::assertSame('Show', trim($button->filter('.ids-btn__label')->text('')), 'Label should match expand_label');
+        self::assertSame('Show', $button->attr('aria-label'), 'aria-label should match expand_label in collapsed state');
+    }
+
+    public function testIconOnlyVariantIsNamedByItsLabel(): void
+    {
+        $rendered = $this->renderTwigComponent(
+            'ibexa:expander',
+            [
+                'type' => 'chevron',
+                'isExpanded' => false,
+                'expandLabel' => 'Show Content subitems',
+                'collapseLabel' => 'Hide Content subitems',
+                'hasLabel' => false,
+            ]
+        );
+
+        $button = $this->getButton($rendered->crawler());
+
+        self::assertSame(0, $button->filter('.ids-btn__label')->count(), 'Label should not be rendered when hasLabel is false');
+        self::assertSame('Show Content subitems', $button->attr('aria-label'), 'aria-label should carry the hidden label');
+    }
+
+    public function testLabelNamesTheButtonOverCallerAriaLabel(): void
+    {
+        $rendered = $this->renderTwigComponent(
+            'ibexa:expander',
+            [
+                'type' => 'chevron',
+                'expandLabel' => 'Show',
+                'aria-label' => 'Custom name',
+            ]
+        );
+
+        self::assertSame('Show', $this->getButton($rendered->crawler())->attr('aria-label'), 'aria-label should follow the label, as it does after every toggle');
     }
 
     public function testChevronVariantRendersChevronIcon(): void
@@ -135,6 +170,7 @@ final class ExpanderTest extends KernelTestCase
 
         self::assertSame(1, $use->count(), 'Icon should be rendered for icon-only chevron expander');
         self::assertSame(0, $button->filter('.ids-btn__label')->count(), 'Label should not be rendered when not provided');
+        self::assertNull($button->attr('aria-label'), 'aria-label should not be rendered when no label is provided');
     }
 
     public function testNoIconWhenHasIconIsFalse(): void
